@@ -1,13 +1,23 @@
 export const projects = [
   {
     slug: 'catch-me', title: 'Catch Me', category: 'Multiplayer action', color: '#a7f087', team: "ByteRockers’ Games", scope: 'Released game',
-    intro: 'The systems behind a multiplayer chase, from signing in to finding a match.',
-    summary: 'Catch Me is a multiplayer action game released on Steam. My work connected the player-facing experience to the services that bring a session online.',
+    intro: 'I connected PlayFab matchmaking to Steam peer-to-peer sessions so strangers could play together without exchanging invites.',
+    steamUrl: 'https://store.steampowered.com/app/1741160/',
+    summary: 'Catch Me! is a four-player game of tag. We wanted players to find a match even if they knew nobody else online. We had access to PlayFab, and Steam already handled NAT traversal for peer connections. Running our own matchmaking server was outside the budget.',
+    caseStudy: {
+      title: 'From a PlayFab match to a Steam session',
+      steps: [
+        { title: 'Find the players', text: 'I used PlayFab to group players and made their Steam IDs available within the match.' },
+        { title: 'Choose a host', text: 'My code selected the player with the lowest ping to host the session.' },
+        { title: 'Connect the group', text: 'The other clients used the selected host’s Steam ID to join automatically over Steam’s peer-to-peer network.' }
+      ],
+      outcome: 'The hardest part was keeping the clients in sync as they moved from matchmaking to connection. They all had to agree on the same host before joining. Once I coordinated those steps, players could go from searching to playing without choosing a host or sending an invite.'
+    },
     contributions: [
-      'Led implementation of the core multiplayer architecture using PlayFab and Steam APIs.',
-      'Implemented authentication, matchmaking, and session management.',
-      'Developed deployment tools, character customization systems, and asset recording pipelines for live operations.'
-    ], skills: ['PlayFab', 'Steam APIs', 'Multiplayer']
+      'Led implementation of the multiplayer architecture, including authentication and session management.',
+      'Built character customization systems, deployment tools, and asset recording pipelines for live operations.'
+    ],
+    skills: ['PlayFab', 'Steam P2P', 'Matchmaking']
   },
   {
     slug: 'insurmountable', title: 'Insurmountable', category: 'Strategy survival', color: '#8ed4ff', team: "ByteRockers’ Games", scope: 'Released game',
