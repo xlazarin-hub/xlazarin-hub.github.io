@@ -7,11 +7,20 @@ export const projects = [
     caseStudy: {
       title: 'From a PlayFab match to a Steam session',
       steps: [
-        { title: 'Find the players', text: 'I used PlayFab to group players and made their Steam IDs available within the match.' },
-        { title: 'Choose a host', text: 'My code selected the player with the lowest ping to host the session.' },
-        { title: 'Connect the group', text: 'The other clients used the selected host’s Steam ID to join automatically over Steam’s peer-to-peer network.' }
+        {
+          title: 'Start close to home',
+          text: 'PlayFab first prioritized players in the same region. As the wait grew, it relaxed that preference in stages so players could find a match across regions.'
+        },
+        {
+          title: 'Choose a host',
+          text: 'Each client measured its ping to its own nearest Steam relay. I compared those readings and selected the player with the lowest relay ping to host the match.'
+        },
+        {
+          title: 'Connect the group',
+          text: 'I shared Steam IDs within the matched group and synchronized host selection across clients. The other players joined the host automatically through Steam P2P, without having to exchange invites.'
+        }
       ],
-      outcome: 'The hardest part was keeping the clients in sync as they moved from matchmaking to connection. They all had to agree on the same host before joining. Once I coordinated those steps, players could go from searching to playing without choosing a host or sending an invite.'
+      outcome: 'A low ping to a nearby relay told us little about how quickly the host could reach the other three players, especially in a cross-region match. If I revisited this, I’d measure round-trip times between the matched players and choose the host with the lowest average latency to the group.'
     },
     contributions: [
       'Led implementation of the multiplayer architecture, including authentication and session management.',
