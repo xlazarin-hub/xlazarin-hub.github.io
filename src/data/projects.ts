@@ -1,13 +1,32 @@
 export const projects = [
   {
     slug: 'catch-me', title: 'Catch Me', category: 'Multiplayer action', color: '#a7f087', team: "ByteRockers’ Games", scope: 'Released game',
-    intro: 'The systems behind a multiplayer chase, from signing in to finding a match.',
-    summary: 'Catch Me is a multiplayer action game released on Steam. My work connected the player-facing experience to the services that bring a session online.',
+    intro: 'I connected PlayFab matchmaking to Steam peer-to-peer sessions so strangers could play together without exchanging invites.',
+    steamUrl: 'https://store.steampowered.com/app/1741160/',
+    summary: 'Catch Me! is a four-player game of tag. We wanted players to find a match even if they knew nobody else online. We had access to PlayFab, and Steam already handled NAT traversal for peer connections. Running our own matchmaking server was outside the budget.',
+    caseStudy: {
+      title: 'From a PlayFab match to a Steam session',
+      steps: [
+        {
+          title: 'Start close to home',
+          text: 'PlayFab first prioritized players in the same region. As the wait grew, it relaxed that preference in stages so players could find a match across regions.'
+        },
+        {
+          title: 'Choose a host',
+          text: 'Each client measured its ping to its own nearest Steam relay. I compared those readings and selected the player with the lowest relay ping to host the match.'
+        },
+        {
+          title: 'Connect the group',
+          text: 'I shared Steam IDs within the matched group and synchronized host selection across clients. The other players joined the host automatically through Steam P2P, without having to exchange invites.'
+        }
+      ],
+      outcome: 'A low ping to a nearby relay told us little about how quickly the host could reach the other three players, especially in a cross-region match. If I revisited this, I’d measure round-trip times between the matched players and choose the host with the lowest average latency to the group.'
+    },
     contributions: [
-      'Led implementation of the core multiplayer architecture using PlayFab and Steam APIs.',
-      'Implemented authentication, matchmaking, and session management.',
-      'Developed deployment tools, character customization systems, and asset recording pipelines for live operations.'
-    ], skills: ['PlayFab', 'Steam APIs', 'Multiplayer']
+      'Led implementation of the multiplayer architecture, including authentication and session management.',
+      'Built character customization systems, deployment tools, and asset recording pipelines for live operations.'
+    ],
+    skills: ['PlayFab', 'Steam P2P', 'Matchmaking']
   },
   {
     slug: 'insurmountable', title: 'Insurmountable', category: 'Strategy survival', color: '#8ed4ff', team: "ByteRockers’ Games", scope: 'Released game',
