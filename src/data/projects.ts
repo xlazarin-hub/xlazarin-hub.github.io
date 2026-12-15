@@ -1,6 +1,11 @@
 export const projects = [
   {
     slug: 'catch-me', title: 'Catch Me', category: 'Multiplayer action', color: '#a7f087', team: "ByteRockers’ Games", scope: 'Released game',
+    media: {
+      source: 'https://www.byterockers.games/presskit-catchme',
+      cover: 'https://static.wixstatic.com/media/7cd83d_994c7461adf84027b1630f25b456f4ce~mv2.png',
+      gameplay: 'https://static.wixstatic.com/media/7cd83d_b9dcf328818d409faf8786aa0d731a1c~mv2.png'
+    },
     intro: 'I connected PlayFab matchmaking to Steam peer-to-peer sessions so strangers could play together without exchanging invites.',
     steamUrl: 'https://store.steampowered.com/app/1741160/',
     summary: 'Catch Me! is a four-player game of tag. We wanted players to find a match even if they knew nobody else online. We had access to PlayFab, and Steam already handled NAT traversal for peer connections. Running our own matchmaking server was outside the budget.',
@@ -30,6 +35,12 @@ export const projects = [
   },
   {
     slug: 'insurmountable', title: 'Insurmountable', category: 'Strategy survival', color: '#8ed4ff', team: "ByteRockers’ Games", scope: 'Released game',
+    steamUrl: 'https://store.steampowered.com/app/1385100/',
+    media: {
+      source: 'https://www.byterockers.games/insurmountable',
+      cover: 'https://static.wixstatic.com/media/251cd1_7c14e879e04c4572927fabf0c93d53f2~mv2.jpg',
+      gameplay: 'https://static.wixstatic.com/media/251cd1_b972bc5ba9df452a8dfd27941068cf61~mv2.jpg'
+    },
     intro: 'Gameplay systems and shared frameworks for a mountain survival game.',
     summary: 'Insurmountable is a strategy survival game built around mountaineering. My engineering work spanned gameplay and the shared code that supported the project as it evolved.',
     contributions: ['Developed gameplay systems and worked on shared frameworks.', 'Contributed to long-term codebase maintenance and performance optimization.'],
@@ -37,6 +48,12 @@ export const projects = [
   },
   {
     slug: 'beat-slayer', title: 'Beat Slayer', category: 'Rhythm action', color: '#f8a2c6', team: "ByteRockers’ Games", scope: 'Vertical slice',
+    steamUrl: 'https://store.steampowered.com/app/2089830/',
+    media: {
+      source: 'https://www.byterockers.games/beatslayer',
+      cover: 'https://static.wixstatic.com/media/7cd83d_897398c384ea45faa1fa5ea60951079b~mv2.png',
+      gameplay: 'https://static.wixstatic.com/media/7cd83d_b879512855b84c7fa1ec22714f670e5d~mv2.png'
+    },
     intro: 'VFX, shaders, and lighting that made the rhythm of the vertical slice readable.',
     summary: 'On the Beat Slayer vertical slice, I worked where technical art meets gameplay feedback. The visual systems needed to communicate the beat while staying within real-time performance constraints.',
     contributions: ['Developed and integrated visual effects, lighting, and shader systems.', 'Used those systems to reinforce rhythm and player feedback in the vertical slice.'],
