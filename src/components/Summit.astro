@@ -1,0 +1,119 @@
+<figure class="summit" aria-label="Interactive hex terrain">
+  <div class="stage">
+    <img src="/art/summit.webp" width="1200" height="908" alt="A floating hexagonal mountain with a snowy summit, evergreen forest and turquoise lake." />
+    <canvas hidden aria-label="Procedural mountain. Drag horizontally to rotate or use the rotation buttons."></canvas>
+  </div>
+  <figcaption hidden>
+    <button type="button" data-turn="-1" aria-label="Rotate left">←</button>
+    <div role="group" aria-label="Terrain view">
+      <button type="button" data-mode="terrain" aria-pressed="true">Terrain</button>
+      <button type="button" data-mode="wire" aria-pressed="false">Wireframe</button>
+      <button type="button" data-mode="height" aria-pressed="false">Heightmap</button>
+    </div>
+    <button type="button" data-turn="1" aria-label="Rotate right">→</button>
+  </figcaption>
+</figure>
+
+<script>
+  import { mountain } from '../scripts/mountain.mjs';
+
+  function setup(root: HTMLElement) {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const stage = root.querySelector<HTMLElement>('.stage')!;
+    const scene = mountain(ctx);
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-mode]');
+    let mode = 'terrain', angle = -.21, offset = 0, selected = -1, frame = 0;
+    let drag: { id: number; start: number; angle: number } | null = null;
+    function render() {
+      frame = 0;
+      scene.draw(angle + offset, mode, selected);
+    }
+    function invalidate() {
+      if (!frame) frame = requestAnimationFrame(render);
+    }
+    function resize() {
+      const ratio = Math.min(devicePixelRatio, 2);
+      canvas.width = Math.round(stage.clientWidth * ratio);
+      canvas.height = Math.round(stage.clientHeight * ratio);
+      invalidate();
+    }
+    resize();
+    new ResizeObserver(resize).observe(stage);
+    canvas.hidden = false;
+    root.querySelector('img')!.hidden = true;
+    root.querySelector('figcaption')!.hidden = false;
+    for (const button of buttons) {
+      button.onclick = () => {
+        mode = button.dataset.mode!;
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        invalidate();
+      };
+    }
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-turn]')) {
+      button.onclick = () => {
+        angle += Number(button.dataset.turn) * Math.PI / 6;
+        invalidate();
+      };
+    }
+    canvas.onpointerdown = e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      canvas.setPointerCapture(e.pointerId);
+      angle += offset;
+      offset = 0;
+      drag = {id: e.pointerId, start: e.clientX, angle};
+      selected = -1;
+      invalidate();
+    };
+    let enterX = .5;
+    canvas.onpointerenter = e => { enterX = e.offsetX / canvas.clientWidth; };
+    canvas.onpointermove = e => {
+      if (!e.isPrimary) return;
+      const box = canvas.getBoundingClientRect();
+      if (drag) {
+        angle = drag.angle + (e.clientX - drag.start) * 5 / box.width;
+      } else if (e.pointerType === 'mouse') {
+        const x = (e.clientX - box.left) / box.width;
+        offset = motion.matches ? 0 : (x - enterX) * .24;
+        selected = scene.pick(x, (e.clientY - box.top) / box.height);
+      }
+      invalidate();
+    };
+    canvas.onlostpointercapture = e => { drag = null; enterX = e.offsetX / canvas.clientWidth; };
+    canvas.onpointerleave = () => {
+      selected = -1;
+      angle += offset;
+      offset = 0;
+      invalidate();
+    };
+  }
+  document.querySelectorAll<HTMLElement>('.summit').forEach(setup);
+</script>
+
+<style>
+  figure { margin: 0; min-width: 0; }
+  .stage {
+    position: relative;
+    aspect-ratio: 1200 / 908;
+    background: radial-gradient(ellipse, #23393880, transparent 70%);
+  }
+  .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  canvas { touch-action: pan-y pinch-zoom; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  figcaption, [role=group] { display: flex; align-items: center; justify-content: center; }
+  figcaption { min-height: 48px; gap: clamp(0px, 1vw, 14px); }
+  figcaption[hidden] { visibility: hidden; }
+  [role=group] { border: 1px solid var(--line); border-radius: 24px; padding: 3px; }
+  button {
+    appearance: none; cursor: pointer; border: 0; color: var(--dim); background: transparent;
+    font: inherit; font-size: clamp(.75rem,1.18vw,.88rem); border-radius: 22px;
+    min-height: 38px; padding: 0 clamp(7px,1vw,15px);
+  }
+  button[data-turn] { font-size: 1.25rem; min-height: 44px; min-width: 36px; }
+  button:hover { color: var(--ink); }
+  button[aria-pressed=true] { color: var(--accent); background: #24342e; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media(max-width: 370px) { button { padding: 0 5px; } }
+</style>
