@@ -42,7 +42,7 @@ export const projects = [
       gameplay: 'https://static.wixstatic.com/media/251cd1_b972bc5ba9df452a8dfd27941068cf61~mv2.jpg'
     },
     intro: 'I built a Unity level editor that let designers shape the mountain while keeping each climb different.',
-    summary: 'In Insurmountable, a detour to an abandoned camp might cost a climber the oxygen they need to reach it. Players rely on encounters along the route to replenish resources like health, oxygen, and sanity. That made the distance between encounters a balancing decision every time we generated a mountain.',
+    summary: 'In Insurmountable, an abandoned camp is only useful if you can reach it before you run out of oxygen. Encounters along the route give players a chance to recover health, oxygen, or sanity. I wanted each climb to feel different while giving designers enough control to balance the distance between those opportunities.',
     caseStudy: {
       title: 'How much of the mountain should be random?',
       steps: [
@@ -67,7 +67,7 @@ export const projects = [
     },
     contributions: [
       'After the move from URP to HDRP, I profiled the mountain’s rendering and found that inconsistent material setups were interfering with SRP batching. I standardized texture slot assignments, including unused slots, and added GPU instancing support to custom shaders.',
-      'To manage high polygon counts and overdraw, I implemented dithered level-of-detail transitions for most objects, built a separate LOD system for particle effects, and tuned HDRP quality settings.',
+      'To manage high polygon counts and overdraw, I implemented dithered level-of-detail transitions for most objects, built a separate LOD system for particle effects, and tuned HDRP quality settings. I also used HDRP’s tessellation nodes to improve rendering performance.',
       'I wrote a snow shader that used world-space height so snow appeared at a consistent elevation across different objects.',
       'The PC version’s prebuilt grid chunks exceeded the console memory budget. For the port, we sent tile positions and properties directly to the GPU and rendered the grid as instances. We also rewrote the save system to work with console storage APIs.'
     ],
