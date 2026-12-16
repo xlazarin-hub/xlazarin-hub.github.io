@@ -2,13 +2,35 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { projects } from '../data/projects';
+const roles = [
+  { company: 'Siili Auto', title: 'Senior Unity Developer', dates: 'Feb 2023 – Mar 2026',
+    detail: 'I designed how live navigation data becomes a 3D scene on the Mercedes-Benz CLA driver display. I also built a Unity Editor tool for testing routes and vehicle signals without a car.',
+    work: ['mercedes-benz-hmi'] },
+  { company: 'ByteRockers’ Games', title: 'Game Programmer / Technical Artist', dates: 'Apr 2018 – Feb 2023',
+    detail: 'I led multiplayer development for Catch Me and built terrain and encounter tools for Insurmountable. I worked alongside artists on animation, shaders and lighting across two vertical slices.',
+    work: ['catch-me', 'insurmountable', 'gravity-lane-981', 'beat-slayer'] },
+  { company: 'Virtual Hands', title: 'Game Programmer', dates: 'Jan – Dec 2016',
+    detail: 'I connected physical hardware to Unity simulations for sports and rehabilitation, focusing on how quickly the simulation responded to input.', work: [] as string[] },
+  { company: 'kunst-stoff', title: 'Game Developer', dates: 'Jan 2014 – Jan 2015',
+    detail: 'I built interface and gameplay features for a mobile simulation game and helped optimize its performance on phones.', work: [] as string[] }
+];
+const expertise = [
+  ['Unity & C#', 'Gameplay architecture, multithreading, live vehicle data and embedded 3D visualization'],
+  ['Rendering & performance', 'URP, HDRP, Shader Graph, GPU instancing, Unity Profiler and Frame Debugger'],
+  ['Editor tools & animation', 'Custom Inspectors, ScriptableObjects, Timeline tracks and animation layers'],
+  ['Multiplayer', 'PlayFab matchmaking, Steam peer-to-peer networking and session management'],
+  ['Testing & delivery', 'Unity Edit Mode and Play Mode tests, GitLab CI/CD quality gates and build automation']
+];
 ---
 <Layout title="Lucas Tuzza — Senior Unity & C# Developer" description="Selected game development and automotive HMI work by Lucas Tuzza, a senior Unity and C# developer based in Brazil.">
 <div class="shell">
 <section class="hero"><div class="hero-copy"><p class="over"><i></i> Senior Unity / C# developer</p>
 <h1>Lucas<br/><em>Tuzza.</em></h1>
 <p class="lead">I build real-time systems for games and automotive interfaces.</p>
-<a class="button" href="#work">Explore my work <span>↓</span></a></div>
+<div class="actions">
+  <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+  <a class="button cv" href="/Lucas-Tuzza-CV.pdf" download>Download CV <small>PDF</small></a>
+</div></div>
 <div class="hero-art"><img src="/art/form.svg" alt="" /><div class="caption"><span>Parametric knot</span><span>3D / wireframe</span></div></div></section>
 <section id="work" class="section"><div class="sectionhead"><h2>Selected work<span>.</span></h2><span class="meta">Games &amp; automotive</span></div>
 <div class="gallery">{projects.map(p => <a class="card" href={'/projects/'+p.slug+'/'} style={'--accent:'+p.color}>
@@ -26,10 +48,67 @@ import { projects } from '../data/projects';
   )}
 </div>
 <div class="cardbody"><p class="meta">{p.category} <b> / </b> {p.scope}</p><h3>{p.title}<span aria-hidden="true">↗</span></h3><p>{p.intro}</p></div></a>)}</div></section>
-<section class="section two" id="about"><h2>About<span>.</span></h2><div><p class="statement">I’m a German developer based in São José dos Campos, Brazil.</p><p>My work spans multiplayer services, gameplay systems, technical art, and embedded visualization. I enjoy the parts of Unity development where what players see depends on how well the underlying systems work.</p><p>Alongside feature development, I build editor tools and integrate Unity Edit Mode and Play Mode tests into GitLab CI/CD.</p></div></section>
+<section class="section two" id="about"><h2>About<span>.</span></h2><div><p class="statement">I’m a German developer based in São José dos Campos, Brazil.</p><p>I like building tools that let other people try an idea for themselves. That might mean giving a designer a way to shape a mountain in Unity or letting an engineer simulate a drive without leaving their desk.</p>
+<p>I work in German and English and speak intermediate Portuguese.</p></div></section>
+
+<section id="experience" class="section two resume">
+  <h2>Professional experience<span>.</span></h2>
+  <ol class="timeline">
+    {roles.map(role => (
+      <li>
+        <p class="meta">{role.dates} · Berlin</p>
+        <h3>{role.company}</h3>
+        <strong>{role.title}</strong>
+        <p>{role.detail}</p>
+        {role.work.length > 0 && <div class="links">
+          {projects.filter(p => role.work.includes(p.slug)).map(p => (
+            <a href={'/projects/'+p.slug+'/'}>{p.title} <span aria-hidden="true">↗</span></a>
+          ))}
+        </div>}
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section id="expertise" class="section two resume">
+  <h2>Technical expertise<span>.</span></h2>
+  <dl class="expertise">
+    {expertise.map(([name, skills]) => <div><dt>{name}</dt><dd>{skills}</dd></div>)}
+  </dl>
+</section>
 <section class="section two" id="contact"><h2>Contact<span>.</span></h2><div><p class="statement">Have a Unity project in mind?</p><p>I’m open to remote contract work from Brazil.</p><a class="contact" href="mailto:94.lucasbaum@gmail.com">94.lucasbaum@gmail.com ↗</a><p><a href="https://github.com/xlazarin-hub">GitHub ↗</a></p></div></section></div></Layout>
 
 <style>
+  .actions, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .actions { margin-top: 25px; }
+  .actions .button { margin: 0; gap: 16px; min-height: 48px; }
+  .actions .cv { background: transparent; color: var(--ink); border: 1px solid #586154; }
+  .cv small { color: var(--accent); font: 12px monospace; }
+  .actions .cv:hover { border-color: var(--accent); }
+  .resume h2 { max-width: 11ch; font-size: clamp(2.15rem, 4.4vw, 3.8rem); }
+  .timeline { list-style: none; padding: 0; margin: 0 0 0 6px; }
+  .timeline li { position: relative; padding: 0 0 36px 26px; border-left: 1px solid var(--line); }
+  .timeline li:last-child { border-color: transparent; padding-bottom: 0; }
+  .timeline li::before {
+    content: ''; position: absolute; left: -5px; top: 4px; width: 9px;
+    height: 9px; background: var(--accent); border-radius: 50%;
+  }
+  .timeline h3 { margin: 8px 0; font-size: clamp(1.55rem, 2.6vw, 2rem); }
+  .timeline strong { display: block; font-weight: 550; margin-bottom: 8px; }
+  .links { margin-top: 10px; gap: 6px 18px; }
+  .links a { color: var(--accent); font-size: .92rem; padding: 5px 0; }
+  .links a:hover { text-decoration: underline; }
+  .expertise div + div { border-top: 1px solid var(--line); padding-top: 18px; }
+  .expertise dt { color: var(--accent); }
+  .expertise dd { margin-bottom: 18px; }
+  .expertise div:last-child dd { margin-bottom: 0; }
+  @media (max-width: 700px) {
+    .resume h2 { max-width: none; }
+    .actions .button { padding: 12px; gap: 8px; font-size: .92rem; }
+  }
+  @media (max-width: 360px) {
+    .actions .button { width: 100%; }
+  }
   @media (min-width: 800px) {
     .gallery > .card:last-child:nth-child(odd) {
       grid-column: 1 / -1;
