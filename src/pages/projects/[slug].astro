@@ -42,6 +42,13 @@ const { project: p, next } = Astro.props;
         <p>{p.caseStudy.outcome}</p>
       </section>
     )}
+    {p.performance && (
+      <section class="study">
+        <h2>{p.performance.title}</h2>
+        <p>{p.performance.text}</p>
+        <p>{p.performance.result}</p>
+      </section>
+    )}
     <h2>{p.caseStudy ? 'Other contributions' : 'My contribution'}</h2>
     <ul>{p.contributions.map(line => <li>{line}</li>)}</ul>
   </div>
@@ -83,6 +90,10 @@ const { project: p, next } = Astro.props;
 
   .study {
     margin: 2rem 0;
+  }
+
+  .study p + p {
+    margin-top: 1rem;
   }
 
   .study ol {

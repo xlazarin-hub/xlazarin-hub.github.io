@@ -41,35 +41,39 @@ export const projects = [
       cover: 'https://static.wixstatic.com/media/251cd1_7c14e879e04c4572927fabf0c93d53f2~mv2.jpg',
       gameplay: 'https://static.wixstatic.com/media/251cd1_b972bc5ba9df452a8dfd27941068cf61~mv2.jpg'
     },
-    intro: 'I built a Unity level editor that let designers shape the mountain while keeping each climb different.',
-    summary: 'In Insurmountable, an abandoned camp is only useful if you can reach it before you run out of oxygen. Encounters along the route give players a chance to recover health, oxygen, or sanity. I wanted each climb to feel different while giving designers enough control to balance the distance between those opportunities.',
+    intro: 'I built terrain and encounter tools for designers and helped bring frame rates from about 25 to 60 FPS on our GTX 1050 test PC.',
+    summary: 'Oxygen drains faster as you climb in Insurmountable. Do you take a detour to look for another tank, knowing that an encounter along the way could cost you health or sanity? Most encounters drained resources, and the choices players made determined the cost. After a failed climb, players could try again with newly unlocked traits or different starting equipment.',
     caseStudy: {
       title: 'How much of the mountain should be random?',
       steps: [
         {
           title: 'Prototype the whole mountain',
-          text: 'I started with grayscale noise maps. I mapped the values onto a hex grid and used them to assign terrain types. That let us test changing gameplay rules quickly, but it was hard to get a convincing mountain shape and give designers enough control over the routes.'
+          text: 'I mapped grayscale noise values onto a hex grid to assign terrain types. That made it easy to test new rules, but it was hard to generate a believable mountain while giving designers enough control over the climb.'
         },
         {
-          title: 'Move randomness to the chunk level',
-          text: 'I proposed building the mountain on a fixed grid and dividing it into interchangeable sections. Designers could shape routes within each chunk, and the game could swap in different hand-built variants on each climb.'
+          title: 'Build the mountain from interchangeable chunks',
+          text: 'I proposed dividing a fixed grid into sections. Designers built variants for each section, and the game randomly swapped them in. Each chunk’s borders adjusted automatically to meet its neighbors, keeping the terrain continuous.'
         },
         {
-          title: 'Edit terrain directly in Unity',
-          text: 'I reused the generation algorithms in a custom Scene view overlay. Designers could hover over a hex and use shortcuts to change its height or terrain type. An on-screen menu let them place scenery across several tiles, with the editor adjusting tile heights to fit.'
+          title: 'Shape terrain in the Scene view',
+          text: 'I reused the generation algorithms in a Unity level editor. Designers could use shortcuts to adjust height and terrain under the cursor, paint groups of tiles, and place scenery that automatically leveled the ground beneath it.'
         },
         {
-          title: 'Give designers control over encounters',
-          text: 'Should you help a stranded climber or keep moving? I built the event system and an editor where designers could tie each answer to stat changes and use dropdowns to set conditions for follow-up events. I stored events as ScriptableObjects and built a probability tree to control which encounters could occur.'
+          title: 'Author and test branching encounters',
+          text: 'I built a custom Inspector so designers could write encounters without code. Each event was a ScriptableObject with text, images, and choices. Designers set resource effects and conditions through dropdowns, then dragged other event assets into slots to chain them together.'
         }
       ],
-      outcome: 'Designers could now tune the cost of reaching an encounter and the choices a player faced there, while different combinations of chunks kept the climb unpredictable.'
+      outcome: 'I built a probability tree to determine which encounters could occur during a climb. To test a particular branch, designers could trigger the event directly instead of playing until it appeared by chance.'
+    },
+    performance: {
+      title: 'From roughly 25 to 60 FPS on a GTX 1050',
+      text: 'After the switch from URP to HDRP, I used the Unity Profiler and Frame Debugger to investigate the cost of rendering the mountain. I standardized material slot assignments for SRP batching and added GPU instancing support to custom shaders.',
+      result: 'I also implemented dithered LOD transitions, built a custom LOD system for particle effects, and tuned HDRP quality settings and tessellation. Across that optimization work, we saw the frame rate on our GTX 1050 test PC rise from about 25 FPS to around 60.'
     },
     contributions: [
-      'After the move from URP to HDRP, I profiled the mountain’s rendering and found that inconsistent material setups were interfering with SRP batching. I standardized texture slot assignments, including unused slots, and added GPU instancing support to custom shaders.',
-      'To manage high polygon counts and overdraw, I implemented dithered level-of-detail transitions for most objects, built a separate LOD system for particle effects, and tuned HDRP quality settings. I also used HDRP’s tessellation nodes to improve rendering performance.',
-      'I wrote a snow shader that used world-space height so snow appeared at a consistent elevation across different objects.',
-      'The PC version’s prebuilt grid chunks exceeded the console memory budget. For the port, we sent tile positions and properties directly to the GPU and rendered the grid as instances. We also rewrote the save system to work with console storage APIs.'
+      'For the console port, the prebuilt grid chunks exceeded the memory budget. We passed tile positions and properties to the GPU and rendered the grid with Graphics.DrawMeshInstanced.',
+      'We rewrote the save system to work with console storage APIs.',
+      'I wrote a shader that used world-space height to keep the snow line consistent across objects.'
     ],
     skills: ['Unity editor tools', 'Procedural generation', 'HDRP', 'GPU instancing']
   },
