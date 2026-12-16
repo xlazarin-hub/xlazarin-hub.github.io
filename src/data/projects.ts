@@ -42,13 +42,17 @@ export const projects = [
       gameplay: 'https://static.wixstatic.com/media/251cd1_b972bc5ba9df452a8dfd27941068cf61~mv2.jpg'
     },
     intro: 'I built terrain and encounter tools for designers and helped bring frame rates from about 25 to 60 FPS on our GTX 1050 test PC.',
-    summary: 'Oxygen drains faster as you climb in Insurmountable. Do you take a detour to look for another tank, knowing that an encounter along the way could cost you health or sanity? Most encounters drained resources, and the choices players made determined the cost. After a failed climb, players could try again with newly unlocked traits or different starting equipment.',
+    summary: 'Oxygen drains faster as you climb in Insurmountable. Do you take a detour to look for another tank, knowing that a choice along the way could cost you health or sanity?',
+    role: {
+      ownership: 'Five developers worked on the game over its lifetime, with at most three of us on it at once. I led development of the quest system, map editor, character stats, and event probabilities. I also led work on animation, the day–night cycle, and the technical art involved in integrating assets.',
+      handoff: 'When I moved to Gravity Lane, the other developers continued refining these systems. I later returned as a technical artist to tackle performance while our team rebuilt the game’s models and effects.'
+    },
     caseStudy: {
       title: 'How much of the mountain should be random?',
       steps: [
         {
           title: 'Prototype the whole mountain',
-          text: 'I mapped grayscale noise values onto a hex grid to assign terrain types. That made it easy to test new rules, but it was hard to generate a believable mountain while giving designers enough control over the climb.'
+          text: 'I mapped grayscale noise values onto a hex grid to assign terrain types. That made it easy to test new rules. In one prototype, players could rig ropes to reduce the cost of backtracking. We eventually cut that mechanic. The harder problem was giving designers control over the climb while still generating a believable mountain.'
         },
         {
           title: 'Build the mountain from interchangeable chunks',
@@ -75,6 +79,7 @@ export const projects = [
       'We rewrote the save system to work with console storage APIs.',
       'I wrote a shader that used world-space height to keep the snow line consistent across objects.'
     ],
+    retrospective: 'We already stored hex coordinates and tile properties separately from the visuals. I’d use that separation from day one and render the grid directly from the tile data with GPU instancing. Designers could still build interchangeable chunks in the editor without us having to keep entire chunks as prefabs at runtime.',
     skills: ['Unity editor tools', 'Procedural generation', 'HDRP', 'GPU instancing']
   },
   {

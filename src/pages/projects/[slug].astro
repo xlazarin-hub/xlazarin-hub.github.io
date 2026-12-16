@@ -28,6 +28,13 @@ const { project: p, next } = Astro.props;
   <div>
     <h2>Overview</h2>
     <p>{p.summary}</p>
+    {p.role && (
+      <section class="study">
+        <h2>My role</h2>
+        <p>{p.role.ownership}</p>
+        <p>{p.role.handoff}</p>
+      </section>
+    )}
     {p.caseStudy && (
       <section class="study">
         <h2>{p.caseStudy.title}</h2>
@@ -51,6 +58,12 @@ const { project: p, next } = Astro.props;
     )}
     <h2>{p.caseStudy ? 'Other contributions' : 'My contribution'}</h2>
     <ul>{p.contributions.map(line => <li>{line}</li>)}</ul>
+    {p.retrospective && (
+      <section class="study">
+        <h2>What I’d do differently</h2>
+        <p>{p.retrospective}</p>
+      </section>
+    )}
   </div>
 </div>
 <a class="next" href={'/projects/'+next.slug+'/'}><small>Next project</small>{next.title} ↗</a></article></Layout>
