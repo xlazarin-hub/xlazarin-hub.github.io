@@ -58,11 +58,11 @@ const { project: p, next } = Astro.props;
         <p>{p.performance.result}</p>
       </section>
     )}
-    {p.reflection && <section class="study"><h2>Why it stayed with me</h2><p>{p.reflection}</p></section>}
     {p.contributions && <>
     <h2>{p.caseStudy ? 'Other contributions' : 'My contribution'}</h2>
     <ul>{p.contributions.map(line => <li>{line}</li>)}</ul>
     </>}
+    {p.reflection && <section class="study"><h2>Why it stayed with me</h2><p>{p.reflection}</p></section>}
     {p.retrospective && (
       <section class="study">
         <h2>What I’d do differently</h2>

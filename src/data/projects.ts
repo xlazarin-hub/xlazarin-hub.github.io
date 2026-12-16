@@ -107,9 +107,41 @@ export const projects = [
   {
     slug: 'gravity-lane-981', title: 'Gravity Lane 981', category: 'First-person puzzle', color: '#79e3da', team: 'ByteRockers’ Games', scope: 'Unreleased vertical slice',
     gallery: { url: 'https://www.artstation.com/artwork/WmXAGv', label: 'Gallery by Dennis Bölke' },
-    intro: 'A library turned on its side, a pool table and a very different sense of which way is down.',
-    summary: 'I joined the Gravity Lane 981 team after working on Insurmountable. We built a playable vertical slice of a first-person puzzle game set in rooms where gravity changes how you read the space.',
-    reflection: 'Gravity Lane never got a commercial release. I still wish people could play it. It’s the best-looking project I’ve worked on, and the most fun I’ve had making a game. That had a lot to do with the people. We went on to build the original Beat Slayer prototype together.',
-    skills: ['Unity', 'C#', 'Puzzle mechanics']
+    intro: 'I built the animation system for a talking hamster who had to keep blinking, speaking and reacting to the player, even as his pose changed.',
+    summary: 'Gravity Lane 981 was a first-person puzzle game where players could change the direction of gravity for individual objects. Over roughly two years, our team grew to 15 people, including three developers. We built eight puzzle levels that took about 20 to 60 minutes to play.',
+    role: {
+      ownership: 'I joined as a Unity developer. This was where I started moving into technical art. I implemented all the animations and worked with two animators to decide how to author and export the clips.',
+      handoff: 'One developer built the level editor and focused on level design. Another handled movement, gravity and story integration. That gave me room to focus on animation tools, rendering and performance.'
+    },
+    caseStudy: {
+      title: 'Keeping the hamster in character',
+      steps: [
+        {
+          title: 'Let several animations play at once',
+          text: 'The hamster rode on the player’s gravity gun. He might be halfway through a line of dialogue when the player moved. He needed to react and change his pose without interrupting his mouth movements or even a blink.'
+        },
+        {
+          title: 'Give each layer control of the right bones',
+          text: 'I used Unity’s animation layers and masks to control which parts of the rig each clip could affect. A pose could override the bones driving a smaller movement and leave the hamster looking stiff. The animators and I had to agree on which bones each clip should animate and check what actually came through in the export.'
+        },
+        {
+          title: 'Cue poses alongside dialogue',
+          text: 'I wrote custom Unity Timeline tracks to pair poses with spoken lines. Once the layers worked together, timing the performance was surprisingly straightforward.'
+        }
+      ],
+      outcome: 'We could choreograph the dialogue while the hamster still reacted to what the player was doing in the moment.'
+    },
+    performance: {
+      title: 'What could we safely combine?',
+      text: 'I combined meshes in the rooms to reduce draw calls. The tricky part was deciding what could stay together. A prop that looked like part of the scenery might need to fall toward the ceiling independently a second later.',
+      result: 'My teammate’s gravity system worked per object, outside Unity’s built-in physics. I had to preserve that independence when grouping the static parts of each room.'
+    },
+    contributions: [
+      'I ported the game to URP and then HDRP, migrated shaders to Shader Graph and helped artists adapt their stylized PBR materials to a linear color workflow, including which textures to import as sRGB.',
+      'An artist and I developed the lighting and baking workflow together. He later took over the bakes.',
+      'I built shaders and effects with an artist who created the textures. One of our collaborations was the blue gravity beam.'
+    ],
+    reflection: 'It was the first time I’d worked on a team where everyone seemed to picture the same game. The animators wanted to figure out why a pose broke just as much as I did. One artist took over light baking, and another worked with me to get the most out of HDRP materials. That was how I’d always imagined making games would feel. We never released Gravity Lane commercially, and I still wish people could play it.',
+    skills: ['Unity Timeline', 'Animation layers', 'HDRP', 'Shader Graph']
   }
 ];
