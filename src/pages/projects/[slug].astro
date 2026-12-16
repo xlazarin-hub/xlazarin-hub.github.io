@@ -9,7 +9,17 @@ const { project: p, next } = Astro.props;
 ---
 <Layout title={p.title+' — Lucas Tuzza'} description={p.intro}><article class="shell detail" style={'--accent:'+p.color}>
 <a class="back" href="/#work">← Selected work</a><p class="over">{p.category}</p><h1>{p.title}<em>.</em></h1><p class="lead">{p.intro}</p>
-{p.video ? (
+{p.photo ? (
+  <figure class="game-view">
+    <a href={p.photo.src}>
+      <img class="driver-display" src={p.photo.src} width="1014" height="1014" alt={p.photo.alt} />
+    </a>
+    <figcaption>
+      <a href={p.photo.src}>View full driver display photo</a>
+      <a href={p.photo.source}>Image credit · Mercedes-Benz Brasil ↗</a>
+    </figcaption>
+  </figure>
+) : p.video ? (
   <figure class="game-view">
     <video controls playsinline preload="none" width="1088" height="558"
       aria-label={p.title + ' gameplay with in-game dialogue subtitles'}
@@ -108,6 +118,16 @@ const { project: p, next } = Astro.props;
     width: 100%;
     height: auto;
     border-radius: 9px;
+  }
+
+  .game-view img.driver-display {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  @media (max-width: 700px) {
+    .game-view img.driver-display { aspect-ratio: 4 / 3; }
   }
 
   figcaption {

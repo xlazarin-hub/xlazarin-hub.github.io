@@ -104,14 +104,46 @@ export const projects = [
   },
   {
     slug: 'mercedes-benz-hmi', title: 'Mercedes-Benz HMI', category: 'Automotive visualization', color: '#fbbe7f', team: 'Siili Auto · Mercedes-Benz', scope: 'MBUX Surround Navigation',
-    intro: 'I worked on MBUX Surround Navigation, the 3D view that brings nearby traffic and route guidance together on the driver display.',
-    summary: 'In the Mercedes-Benz CLA, a driver approaching a turn can see the next maneuver in the same view as the vehicles around them. At Siili Auto, I worked on the Unity visualization behind that view. My focus was the driver display within the wider MBUX Superscreen.',
+    photo: {
+      src: '/media/mbux-surround-navigation.webp',
+      alt: 'The CLA driver display shows a left turn in 20 metres, with blue arrows between nearby vehicles.',
+      source: 'https://www2.mercedes-benz.com.br/passengercars/models/saloon/cla/overview.html'
+    },
+    intro: 'I designed how Unity turns live navigation data into arrows, lane dividers and traffic lights on the MBUX Surround Navigation driver display.',
+    summary: 'At Siili Auto, I worked on the 3D view that combines route guidance and nearby traffic in the Mercedes-Benz CLA. The hardest part was keeping the display in step with the road. Even when signals arrived on time, the scene could already be out of date by the time Unity drew it.',
+    caseStudy: {
+      title: 'Keeping the scene current',
+      steps: [
+        {
+          title: 'Read updates off the main thread',
+          text: 'I designed how we processed incoming navigation data. We read updates on a separate thread, converted them into a model of the road and combined them with vehicle signals such as speed.'
+        },
+        {
+          title: 'Account for changes between frames',
+          text: 'An object could appear in one update and disappear in the next, all before Unity had time to draw it. We merged changes up to the current timestamp so the scene reflected both additions and removals.'
+        },
+        {
+          title: 'Balance smooth motion against accuracy',
+          text: 'We interpolated positions linearly and adjusted the interpolation speed to the car’s velocity. More smoothing looked better in isolation, but it could put the display out of sync with what the driver saw through the windshield.'
+        }
+      ],
+      outcome: 'We chose to let objects move a little faster during occasional corrections so the display could catch up with the road.'
+    },
+    tooling: {
+      title: 'Testing a route without a car',
+      text: 'I built a Unity Editor tool that could simulate most of the signals we needed. We could lay out a navigation path, spawn objects and change vehicle signals to reproduce a scenario at a desk.',
+      result: 'The same tool let us compare incoming data with the state Unity was processing. When something looked wrong on screen, we could check whether the discrepancy was already present in the input.'
+    },
     references: [
       { label: 'Mercedes-Benz · CLA feature overview', url: 'https://media.mercedes-benz.com/en/press-kit/512dd185-9ea7-49cb-89b5-c24a2be1b257/article/864f744f-0589-41e3-ad39-bc20c057ec4d' },
       { label: 'Unity · CLA presentation with Mercedes-Benz', url: 'https://unity.com/resources/next-gen-car-experiences-mercedes-cla' }
     ],
-    contributions: ['I designed, implemented and maintained real-time visualizations for driver assistance in Unity.', 'I owned the core architecture for processing live vehicle and sensor data.', 'I worked with UX, product and platform teams to reduce CPU and GPU load, memory use and startup time on embedded hardware.'],
-    skills: ['Embedded Unity', 'Live data', 'Profiling']
+    contributions: [
+      'I designed the asset structure and placement logic for navigation arrows, lane dividers and traffic lights, including how their materials and animations responded to updates.',
+      'Unity shared the onboard computer with other applications. To keep startup time short, we loaded a minimal version of the application first and precompiled shaders.',
+      'I worked with UX, product and platform teams to reduce CPU load, GPU load and memory use on the embedded hardware.'
+    ],
+    skills: ['Embedded Unity', 'Multithreading', 'Real-time visualization', 'Editor tools']
   },
   {
     slug: 'gravity-lane-981', title: 'Gravity Lane 981', category: 'First-person puzzle', color: '#79e3da', team: 'ByteRockers’ Games', scope: 'Unreleased vertical slice',
