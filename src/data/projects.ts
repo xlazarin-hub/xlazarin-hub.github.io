@@ -107,7 +107,8 @@ export const projects = [
   {
     slug: 'gravity-lane-981', title: 'Gravity Lane 981', category: 'First-person puzzle', color: '#79e3da', team: 'ByteRockers’ Games', scope: 'Unreleased vertical slice',
     gallery: { url: 'https://www.artstation.com/artwork/WmXAGv', label: 'Gallery by Dennis Bölke' },
-    intro: 'I built the animation system for a talking hamster who had to keep blinking, speaking and reacting to the player, even as his pose changed.',
+    video: { src: '/media/gravity-lane-981.mp4', poster: '/media/gravity-lane-981.webp' },
+    intro: 'I built the animation system for Greg, a talking hamster who had to keep blinking, speaking and reacting to the player, even as his pose changed.',
     summary: 'Gravity Lane 981 was a first-person puzzle game where players could change the direction of gravity for individual objects. Over roughly two years, our team grew to 15 people, including three developers. We built eight puzzle levels that took about 20 to 60 minutes to play.',
     role: {
       ownership: 'I joined as a Unity developer. This was where I started moving into technical art. I implemented all the animations and worked with two animators to decide how to author and export the clips.',
@@ -118,7 +119,7 @@ export const projects = [
       steps: [
         {
           title: 'Let several animations play at once',
-          text: 'The hamster rode on the player’s gravity gun. He might be halfway through a line of dialogue when the player moved. He needed to react and change his pose without interrupting his mouth movements or even a blink.'
+          text: 'Greg rode on the player’s gravity gun. He might be halfway through a line of dialogue when the player moved. He needed to react and change his pose without interrupting his mouth movements or even a blink.'
         },
         {
           title: 'Give each layer control of the right bones',

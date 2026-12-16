@@ -13,7 +13,9 @@ import { projects } from '../data/projects';
 <section id="work" class="section"><div class="sectionhead"><h2>Selected work<span>.</span></h2><span class="meta">Games &amp; automotive</span></div>
 <div class="gallery">{projects.map(p => <a class="card" href={'/projects/'+p.slug+'/'} style={'--accent:'+p.color}>
 <div class="plate">
-  {p.media ? (
+  {p.video ? (
+    <img src={p.video.poster} width="1280" height="656" loading="lazy" alt="" />
+  ) : p.media ? (
     <Image src={p.media.cover} width={1280} height={720} widths={[480, 800, 1280]}
       sizes="(max-width: 700px) 90vw, (max-width: 1325px) 44vw, 584px"
       format="webp" quality={84} alt="" />
@@ -39,6 +41,7 @@ import { projects } from '../data/projects';
   }
 
   .plate img {
+    width: 100%;
     height: 100%;
     object-fit: cover;
   }
