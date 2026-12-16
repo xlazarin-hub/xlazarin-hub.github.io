@@ -27,11 +27,16 @@ export const projects = [
       ],
       outcome: 'A low ping to a nearby relay told us little about how quickly the host could reach the other three players, especially in a cross-region match. If I revisited this, I’d measure round-trip times between the matched players and choose the host with the lowest average latency to the group.'
     },
+    tooling: {
+      title: 'Keeping Steam builds compatible',
+      text: 'The demo and the full game had different Steam App IDs. It was easy to build one with the other’s settings, so I built a custom version of Unity’s Build Settings window. The team could select a Steam release, choose the target app and have the tool apply the right ID and hide development options such as cheats.',
+      result: 'I also automated the build number increment and added a version check to matchmaking. Players could only match with others running the same build.'
+    },
     contributions: [
       'Led implementation of the multiplayer architecture, including authentication and session management.',
-      'Built character customization systems, deployment tools, and asset recording pipelines for live operations.'
+      'Built character customization systems and asset recording pipelines for live operations.'
     ],
-    skills: ['PlayFab', 'Steam P2P', 'Matchmaking']
+    skills: ['PlayFab', 'Steam P2P', 'Matchmaking', 'Unity build tools']
   },
   {
     slug: 'insurmountable', title: 'Insurmountable', category: 'Strategy survival', color: '#8ed4ff', team: "ByteRockers’ Games", scope: 'Released game',
@@ -98,10 +103,14 @@ export const projects = [
     skills: ['Technical art', 'Shaders', 'VFX']
   },
   {
-    slug: 'mercedes-benz-hmi', title: 'Mercedes-Benz HMI', category: 'Automotive visualization', color: '#fbbe7f', team: 'Siili Auto · Mercedes-Benz', scope: 'Embedded automotive systems',
-    intro: 'Real-time vehicle and sensor visualization on embedded automotive hardware.',
-    summary: 'At Siili Auto, I developed Unity visualization systems for Mercedes-Benz human-machine interfaces and advanced driver assistance systems. The work connected live data, interface design, and the constraints of in-vehicle hardware.',
-    contributions: ['Designed, implemented, and maintained real-time HMI and ADAS visualizations.', 'Owned core architecture for processing live vehicle and sensor data.', 'Optimized CPU, GPU, memory usage, and startup time, working closely with UX, product, and platform teams.'],
+    slug: 'mercedes-benz-hmi', title: 'Mercedes-Benz HMI', category: 'Automotive visualization', color: '#fbbe7f', team: 'Siili Auto · Mercedes-Benz', scope: 'MBUX Surround Navigation',
+    intro: 'I worked on MBUX Surround Navigation, the 3D view that brings nearby traffic and route guidance together on the driver display.',
+    summary: 'In the Mercedes-Benz CLA, a driver approaching a turn can see the next maneuver in the same view as the vehicles around them. At Siili Auto, I worked on the Unity visualization behind that view. My focus was the driver display within the wider MBUX Superscreen.',
+    references: [
+      { label: 'Mercedes-Benz · CLA feature overview', url: 'https://media.mercedes-benz.com/en/press-kit/512dd185-9ea7-49cb-89b5-c24a2be1b257/article/864f744f-0589-41e3-ad39-bc20c057ec4d' },
+      { label: 'Unity · CLA presentation with Mercedes-Benz', url: 'https://unity.com/resources/next-gen-car-experiences-mercedes-cla' }
+    ],
+    contributions: ['I designed, implemented and maintained real-time visualizations for driver assistance in Unity.', 'I owned the core architecture for processing live vehicle and sensor data.', 'I worked with UX, product and platform teams to reduce CPU and GPU load, memory use and startup time on embedded hardware.'],
     skills: ['Embedded Unity', 'Live data', 'Profiling']
   },
   {

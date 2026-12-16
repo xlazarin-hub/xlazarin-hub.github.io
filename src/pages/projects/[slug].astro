@@ -63,6 +63,13 @@ const { project: p, next } = Astro.props;
         <p>{p.caseStudy.outcome}</p>
       </section>
     )}
+    {p.tooling && (
+      <section class="study">
+        <h2>{p.tooling.title}</h2>
+        <p>{p.tooling.text}</p>
+        <p>{p.tooling.result}</p>
+      </section>
+    )}
     {p.performance && (
       <section class="study">
         <h2>{p.performance.title}</h2>
@@ -74,6 +81,12 @@ const { project: p, next } = Astro.props;
     <h2>{p.caseStudy ? 'Other contributions' : 'My contribution'}</h2>
     <ul>{p.contributions.map(line => <li>{line}</li>)}</ul>
     </>}
+    {p.references && (
+      <section class="study">
+        <h2>See the CLA in context</h2>
+        {p.references.map(link => <p><a class="store" href={link.url}>{link.label} <span aria-hidden="true">↗</span></a></p>)}
+      </section>
+    )}
     {p.reflection && <section class="study"><h2>Why it stayed with me</h2><p>{p.reflection}</p></section>}
     {p.retrospective && (
       <section class="study">
