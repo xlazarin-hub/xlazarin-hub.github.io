@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Summit from '../components/Summit.astro';
+import { linkedin } from '../data/profile';
 import Layout from '../layouts/Layout.astro';
 import { projects } from '../data/projects';
 const roles = [
@@ -23,11 +24,11 @@ const expertise = [
   ['Testing & delivery', 'Unity Edit Mode and Play Mode tests, GitLab CI/CD quality gates and build automation']
 ];
 ---
-<Layout title="Lucas Tuzza — Senior Unity & C# Developer" description="Selected game development and automotive HMI work by Lucas Tuzza, a senior Unity and C# developer based in Brazil.">
+<Layout title="Lucas Tuzza — Senior Unity & C# Developer" description="Explore Lucas Tuzza’s Unity and C# work on Mercedes-Benz MBUX, multiplayer games and editor tools. Based in Brazil and available for remote contracts.">
 <div class="shell">
 <section class="hero"><div class="hero-copy"><p class="over">Senior Unity &amp; C# developer</p>
 <h1>Lucas<br/><em>Tuzza.</em></h1>
-<p class="lead">I’ve spent a decade building with Unity, from multiplayer games to the driver display in the Mercedes-Benz CLA.</p>
+<p class="lead">I build multiplayer games, tools for artists and navigation graphics for the Mercedes-Benz CLA.</p>
 <div class="actions">
   <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
   <a class="button cv" href="/Lucas-Tuzza-CV.pdf" download>Download CV <small>PDF</small></a>
@@ -50,7 +51,7 @@ const expertise = [
   )}
 </div>
 <div class="cardbody"><p class="meta">{p.category} <b> / </b> {p.scope}</p><h3>{p.title}<span aria-hidden="true">↗</span></h3><p>{p.intro}</p></div></a>)}</div></section>
-<section class="section two" id="about"><h2>About<span>.</span></h2><div><p class="statement">I’m a German developer based in São José dos Campos, Brazil.</p><p>I love building tools that let people try out an idea on their own. For Insurmountable, that meant giving designers a way to sculpt a mountain in Unity. At Siili Auto, it meant letting engineers test a route without getting into a car.</p>
+<section class="section two" id="about"><h2>About<span>.</span></h2><div><p class="statement">I’m a German developer based in São José dos Campos, Brazil.</p><p>After a decade with Unity, I still love watching someone try an idea with a tool I built. On Insurmountable, designers could sculpt a mountain right in Unity. At Siili Auto, engineers could test a route from their desks.</p>
 <p>I work in German and English and speak intermediate Portuguese.</p></div></section>
 
 <section id="experience" class="section two resume">
@@ -78,9 +79,12 @@ const expertise = [
     {expertise.map(([name, skills]) => <div><dt>{name}</dt><dd>{skills}</dd></div>)}
   </dl>
 </section>
-<section class="section two" id="contact"><h2>Contact<span>.</span></h2><div><p class="statement">Have a Unity project in mind?</p><p>I’m open to remote contract work from Brazil.</p><a class="contact" href="mailto:94.lucasbaum@gmail.com">94.lucasbaum@gmail.com ↗</a><p><a href="https://github.com/xlazarin-hub">GitHub ↗</a></p></div></section></div></Layout>
+<section class="section two" id="contact"><h2>Contact<span>.</span></h2><div><p class="statement">Have a Unity project in mind?</p><p>I’m available for remote contract work from Brazil. Tell me what you’re building and where you could use a hand.</p><a class="contact" href="mailto:94.lucasbaum@gmail.com">94.lucasbaum@gmail.com ↗</a><div class="links profiles"><a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/xlazarin-hub">GitHub <span aria-hidden="true">↗</span></a></div></div></section></div></Layout>
 
 <style>
+  .profiles a { padding: 12px 0; font-size: 1rem; }
+  .contact { overflow-wrap: anywhere; }
+  .resume h2 { overflow-wrap: break-word; }
   .actions, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
   .actions { margin-top: 25px; }
   .actions .button { margin: 0; gap: 16px; min-height: 48px; }
@@ -106,12 +110,15 @@ const expertise = [
   .expertise div:last-child dd { margin-bottom: 0; }
   @media (max-width: 700px) {
     .resume h2 { max-width: none; }
+    .hero { gap: 14px; padding-top: 26px; }
+    .hero h1 { margin: 18px 0; }
+    .actions { margin-top: 18px; }
     .actions .button { padding: 12px; gap: 8px; font-size: .92rem; }
   }
   @media (max-width: 360px) {
     .actions .button { width: 100%; }
   }
-  @media (min-width: 800px) {
+  @media (min-width: 701px) {
     .gallery > .card:last-child:nth-child(odd) {
       grid-column: 1 / -1;
       display: grid;

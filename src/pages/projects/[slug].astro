@@ -1,17 +1,21 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { projects } from '../../data/projects';
 export function getStaticPaths() {
   return projects.map((project, index) => ({ params: { slug: project.slug }, props: { project, next: projects[(index + 1) % projects.length] } }));
 }
 const { project: p, next } = Astro.props;
+const preview = p.media
+  ? (await getImage({ src: p.media.cover, width: 1200, height: 630, format: 'jpg', fit: 'cover' })).src
+  : p.photo ? '/mbux-surround-navigation.jpg' : '/gravity-lane-981.jpg';
+const previewAlt = p.photo?.alt ?? (p.video ? 'Blue gravity beam in Gravity Lane 981' : p.title + ' game artwork');
 ---
-<Layout title={p.title+' — Lucas Tuzza'} description={p.intro}><article class="shell detail" style={'--accent:'+p.color}>
+<Layout title={p.title+' — Lucas Tuzza'} description={p.intro} preview={preview} previewAlt={previewAlt}><article class="shell detail" style={'--accent:'+p.color}>
 <a class="back" href="/#work">← Selected work</a><p class="over">{p.category}</p><h1>{p.title}<em>.</em></h1><p class="lead">{p.intro}</p>
 {p.photo ? (
   <figure class="game-view">
-    <a href={p.photo.src}>
+    <a href={p.photo.src} aria-label="Open the full driver display photo">
       <img class="driver-display" src={p.photo.src} width="1014" height="1014" alt={p.photo.alt} />
     </a>
     <figcaption>
@@ -30,6 +34,10 @@ const { project: p, next } = Astro.props;
       <span>Playable vertical slice · 0:22</span>
       <a href={p.video.src}>Open video ↗</a>
     </figcaption>
+    <details>
+      <summary>What happens in the clip</summary>
+      <p>Greg, the hamster on the gravity gun, speaks and changes pose as the player walks into a chandelier-lit hall. The view rolls until the ceiling is underfoot. A blue beam crosses the hall and the player turns back toward the red carpet.</p>
+    </details>
   </figure>
 ) : p.media ? (
   <figure class="game-view">
@@ -37,7 +45,7 @@ const { project: p, next } = Astro.props;
       sizes="(max-width: 1325px) 90vw, 1192px" format="webp" quality={86}
       loading="eager" alt={p.title + ' gameplay screenshot'} />
     <figcaption>
-      {p.slug === 'beat-slayer' ? 'Released game · The original vertical slice looked different.' : 'Gameplay'}
+      {p.slug === 'beat-slayer' ? 'Released game · My work focused on the prototype and early production.' : 'Gameplay'}
       <a href={p.media.source}>Image credit · ByteRockers’ Games ↗</a>
     </figcaption>
   </figure>
@@ -109,6 +117,9 @@ const { project: p, next } = Astro.props;
 <a class="next" href={'/projects/'+next.slug+'/'}><small>Next project</small>{next.title} ↗</a></article></Layout>
 
 <style>
+  details { margin-top: 12px; color: var(--dim); line-height: 1.6; }
+  summary { cursor: pointer; width: fit-content; padding: 8px 0; color: var(--ink); }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .game-view {
     margin: 30px 0;
   }
@@ -145,7 +156,10 @@ const { project: p, next } = Astro.props;
   }
 
   .store {
-    display: inline-block;
+    display: block;
+    width: fit-content;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
     color: var(--accent);
     padding-bottom: 4px;
     border-bottom: 1px solid currentColor;
