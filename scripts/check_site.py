@@ -4,7 +4,7 @@ from urllib.parse import urljoin, urlsplit
 
 root = Path("dist")
 pages = list(root.rglob("index.html"))
-assert len(pages) == 5, f"Expected five portfolio pages, found {len(pages)}"
+assert len(pages) == 6, f"Expected six portfolio pages, found {len(pages)}"
 
 
 class References(HTMLParser):

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <radialGradient id="depth"><stop stop-color="#165050"/><stop offset="1" stop-color="#09131e"/></radialGradient>
+    <g id="room" fill="none">
+      <rect x="-300" y="-220" width="600" height="440" stroke="#65dcd1" stroke-width="2"/>
+      <path d="M-290-210h580v420h-580z" stroke="#93f7ee" opacity=".45"/>
+      <path d="M-290-140v-70h86M290 140v70h-86" stroke="#ffc183" stroke-width="9"/>
+      <path d="M-160 210h320M-160-210h320" stroke="#bafff9" stroke-width="5"/>
+    </g>
+  </defs>
+  <rect width="1200" height="675" fill="url(#depth)"/>
+  <g transform="translate(600 337.5)">
+    <use href="#room" transform="rotate(-29) scale(2.450)" opacity="0.17"/>
+    <use href="#room" transform="rotate(-22) scale(2.058)" opacity="0.33"/>
+    <use href="#room" transform="rotate(-15) scale(1.729)" opacity="0.50"/>
+    <use href="#room" transform="rotate(-8) scale(1.452)" opacity="0.67"/>
+    <use href="#room" transform="rotate(-1) scale(1.220)" opacity="0.83"/>
+    <use href="#room" transform="rotate(6) scale(1.025)" opacity="1.00"/>
+    <use href="#room" transform="rotate(13) scale(0.861)" opacity="1.00"/>
+    <use href="#room" transform="rotate(20) scale(0.723)" opacity="1.00"/>
+    <use href="#room" transform="rotate(27) scale(0.607)" opacity="1.00"/>
+    <use href="#room" transform="rotate(34) scale(0.510)" opacity="1.00"/>
+    <use href="#room" transform="rotate(41) scale(0.429)" opacity="1.00"/>
+    <use href="#room" transform="rotate(48) scale(0.360)" opacity="1.00"/>
+    <use href="#room" transform="rotate(55) scale(0.302)" opacity="1.00"/>
+    <use href="#room" transform="rotate(62) scale(0.254)" opacity="1.00"/>
+    <use href="#room" transform="rotate(69) scale(0.213)" opacity="1.00"/>
+    <use href="#room" transform="rotate(76) scale(0.179)" opacity="1.00"/>
+    <use href="#room" transform="rotate(83) scale(0.151)" opacity="1.00"/>
+    <path fill="#ffbe76" d="M0-22 19-11 0 0-19-11Z"/><path fill="#f38656" d="M-19-11 0 0V22L-19 11Z"/><path fill="#ffe3ac" d="M19-11 0 0V22L19 11Z"/>
+  </g>
+</svg>

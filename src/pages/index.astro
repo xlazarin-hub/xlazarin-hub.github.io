@@ -26,6 +26,14 @@ import { projects } from '../data/projects';
 <section class="section two" id="contact"><h2>Contact<span>.</span></h2><div><p class="statement">Have a Unity project in mind?</p><p>I’m open to remote contract work from Brazil.</p><a class="contact" href="mailto:94.lucasbaum@gmail.com">94.lucasbaum@gmail.com ↗</a><p><a href="https://github.com/xlazarin-hub">GitHub ↗</a></p></div></section></div></Layout>
 
 <style>
+  @media (min-width: 800px) {
+    .gallery > .card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
   .plate {
     aspect-ratio: 16 / 9;
   }

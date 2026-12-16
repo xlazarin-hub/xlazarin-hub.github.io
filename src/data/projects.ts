@@ -44,8 +44,9 @@ export const projects = [
     intro: 'I built terrain and encounter tools for designers and helped bring frame rates from about 25 to 60 FPS on our GTX 1050 test PC.',
     summary: 'Oxygen drains faster as you climb in Insurmountable. Do you take a detour to look for another tank, knowing that a choice along the way could cost you health or sanity?',
     role: {
-      ownership: 'Five developers worked on the game over its lifetime, with at most three of us on it at once. I led development of the quest system, map editor, character stats, and event probabilities. I also led work on animation, the day–night cycle, and the technical art involved in integrating assets.',
-      handoff: 'When I moved to Gravity Lane, the other developers continued refining these systems. I later returned as a technical artist to tackle performance while our team rebuilt the game’s models and effects.'
+      ownership: 'I started out alongside one junior developer. When he left, I was the only developer on the project for several months. I later helped hire two developers, and a third joined through a team referral. Across development, five of us worked on the game, with at most three at a time.',
+      systems: 'I led development of the quest system, map editor, character stats, and event probabilities. I also led work on animation, the day–night cycle, and the technical art involved in integrating assets.',
+      handoff: 'When I moved to Gravity Lane 981, the other developers continued refining these systems. I later returned as a technical artist to tackle performance while our team rebuilt the game’s models and effects.'
     },
     caseStudy: {
       title: 'How much of the mountain should be random?',
@@ -83,7 +84,8 @@ export const projects = [
     skills: ['Unity editor tools', 'Procedural generation', 'HDRP', 'GPU instancing']
   },
   {
-    slug: 'beat-slayer', title: 'Beat Slayer', category: 'Rhythm action', color: '#f8a2c6', team: "ByteRockers’ Games", scope: 'Vertical slice',
+    slug: 'beat-slayer', title: 'Beat Slayer', category: 'Rhythm action', color: '#f8a2c6', team: "ByteRockers’ Games", scope: 'Vertical slice & technical art',
+    gallery: { url: 'https://www.artstation.com/artwork/3qEW1D', label: 'Early VFX by Dennis Bölke' },
     steamUrl: 'https://store.steampowered.com/app/2089830/',
     media: {
       source: 'https://www.byterockers.games/beatslayer',
@@ -91,8 +93,8 @@ export const projects = [
       gameplay: 'https://static.wixstatic.com/media/7cd83d_b879512855b84c7fa1ec22714f670e5d~mv2.png'
     },
     intro: 'VFX, shaders, and lighting that made the rhythm of the vertical slice readable.',
-    summary: 'On the Beat Slayer vertical slice, I worked where technical art meets gameplay feedback. The visual systems needed to communicate the beat while staying within real-time performance constraints.',
-    contributions: ['Developed and integrated visual effects, lighting, and shader systems.', 'Used those systems to reinforce rhythm and player feedback in the vertical slice.'],
+    summary: 'Our Gravity Lane 981 team built the original Beat Slayer vertical slice. I worked on the visual cues that helped players read the beat during combat.',
+    contributions: ['I developed and integrated effects, shaders, and lighting for the slice.', 'When another team took over production, I stayed involved as a technical artist, working on performance and helping carry elements of the prototype into the game. The team finished Beat Slayer after I left the studio.'],
     skills: ['Technical art', 'Shaders', 'VFX']
   },
   {
@@ -101,5 +103,13 @@ export const projects = [
     summary: 'At Siili Auto, I developed Unity visualization systems for Mercedes-Benz human-machine interfaces and advanced driver assistance systems. The work connected live data, interface design, and the constraints of in-vehicle hardware.',
     contributions: ['Designed, implemented, and maintained real-time HMI and ADAS visualizations.', 'Owned core architecture for processing live vehicle and sensor data.', 'Optimized CPU, GPU, memory usage, and startup time, working closely with UX, product, and platform teams.'],
     skills: ['Embedded Unity', 'Live data', 'Profiling']
+  },
+  {
+    slug: 'gravity-lane-981', title: 'Gravity Lane 981', category: 'First-person puzzle', color: '#79e3da', team: 'ByteRockers’ Games', scope: 'Unreleased vertical slice',
+    gallery: { url: 'https://www.artstation.com/artwork/WmXAGv', label: 'Gallery by Dennis Bölke' },
+    intro: 'A library turned on its side, a pool table and a very different sense of which way is down.',
+    summary: 'I joined the Gravity Lane 981 team after working on Insurmountable. We built a playable vertical slice of a first-person puzzle game set in rooms where gravity changes how you read the space.',
+    reflection: 'Gravity Lane never got a commercial release. I still wish people could play it. It’s the best-looking project I’ve worked on, and the most fun I’ve had making a game. That had a lot to do with the people. We went on to build the original Beat Slayer prototype together.',
+    skills: ['Unity', 'C#', 'Puzzle mechanics']
   }
 ];

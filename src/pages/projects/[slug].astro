@@ -15,7 +15,7 @@ const { project: p, next } = Astro.props;
       sizes="(max-width: 1325px) 90vw, 1192px" format="webp" quality={86}
       loading="eager" alt={p.title + ' gameplay screenshot'} />
     <figcaption>
-      {p.slug === 'beat-slayer' ? 'Released game · My work covered the vertical slice.' : 'Gameplay'}
+      {p.slug === 'beat-slayer' ? 'Released game · The original vertical slice looked different.' : 'Gameplay'}
       <a href={p.media.source}>Image credit · ByteRockers’ Games ↗</a>
     </figcaption>
   </figure>
@@ -24,6 +24,7 @@ const { project: p, next } = Astro.props;
 )}
 <div class="casebody"><aside><dl><dt>Team</dt><dd>{p.team}</dd><dt>Project scope</dt><dd>{p.scope}</dd><dt>Focus</dt><dd>{p.skills.join(' · ')}</dd></dl>
   {p.steamUrl && <a class="store" href={p.steamUrl}>View on Steam <span aria-hidden="true">↗</span></a>}
+  {p.gallery && <a class="store" href={p.gallery.url}>{p.gallery.label} <span aria-hidden="true">↗</span></a>}
 </aside>
   <div>
     <h2>Overview</h2>
@@ -32,6 +33,7 @@ const { project: p, next } = Astro.props;
       <section class="study">
         <h2>My role</h2>
         <p>{p.role.ownership}</p>
+        {p.role.systems && <p>{p.role.systems}</p>}
         <p>{p.role.handoff}</p>
       </section>
     )}
@@ -56,8 +58,11 @@ const { project: p, next } = Astro.props;
         <p>{p.performance.result}</p>
       </section>
     )}
+    {p.reflection && <section class="study"><h2>Why it stayed with me</h2><p>{p.reflection}</p></section>}
+    {p.contributions && <>
     <h2>{p.caseStudy ? 'Other contributions' : 'My contribution'}</h2>
     <ul>{p.contributions.map(line => <li>{line}</li>)}</ul>
+    </>}
     {p.retrospective && (
       <section class="study">
         <h2>What I’d do differently</h2>
